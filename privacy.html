@@ -36,8 +36,8 @@
     <h1 class="legal-title">Privacy statement</h1>
     <p class="legal-lede">Ahom is a desktop mail client that runs entirely on your device. There is no Ahom server, no Ahom account, and no Ahom backend in the data path — so most of this document is about the things Ahom deliberately does <em>not</em> do.</p>
     <div class="legal-meta">
-      <span class="tag">Version <b>1.17</b></span>
-      <span class="tag">Effective <b>November 20, 2026</b></span>
+      <span class="tag">Version <b>1.18</b></span>
+      <span class="tag">Effective <b>December 1, 2026</b></span>
       <span class="tag">A product of <b>Plenith&nbsp;LLC</b></span>
     </div>
   </div>
@@ -71,9 +71,10 @@
     </div>
 
     <div class="callout">
-      <span class="callout__label">What changed since 1.10 (now 1.17)</span>
-      <p>Six versions of additions and corrections since 1.10 — each one either added a disclosure, tightened a boundary, or fixed the wording; none made more data leave the device by default.</p>
+      <span class="callout__label">What changed since 1.10 (now 1.18)</span>
+      <p>Seven versions of additions and corrections since 1.10 — each one either added a disclosure, tightened a boundary, or fixed the wording; none made more data leave the device by default.</p>
       <ul>
+        <li><strong>1.18 — Draft Reply can write in your voice.</strong> When you ask the AI to draft a reply, the app also gives the model up to three short excerpts of your own past sent replies, preferably ones to the same person, so the draft sounds like you. They come only from the mail already stored on your device, with quoted history and signatures removed, about 1,000 characters in total, and are used as style examples only. With the default setup this stays on your device. If you point the External engine at a server that is not on your machine, that server now receives these excerpts along with the email being replied to. Turn it off in Settings → AI → <strong>Reply in your voice</strong>.</li>
         <li><strong>1.17 — the beta window is now 60 days.</strong> Each beta build stops working a fixed time after it was built, so everyone runs a current version; that window grows from 30 to 60 days starting with app version 0.2.19. The check is still purely local — your device’s clock against a date baked into the build, no network.</li>
         <li><strong>1.16 — a wording correction.</strong> The full statement’s description of the on-device chat model was brought up to date (it is larger than an earlier revision stated, as of app version 0.2.14). Nothing about how the app works, or what leaves your device, changed.</li>
         <li><strong>1.15 — inline images render offline.</strong> Images an email carries <em>inside</em> the message (referenced as <code>cid:</code> — the sender’s own logo or illustrations, not fetched from the internet) are now cached with the message body in the same encrypted local database, so they display and keep displaying offline. No new network request; remote images an email tries to load from the internet stay blocked by default, exactly as before.</li>
@@ -110,13 +111,14 @@
       <li><strong>Embedded</strong> — the model is loaded inside the app’s own process and runs inline. There is no HTTP listener on this path: no socket the OS, another process, or a port scanner could observe. No prompt, message, or response leaves the device.</li>
       <li><strong>External</strong> — you pin the app to your own local runtime (LM Studio, Ollama, or another OpenAI-compatible endpoint). Pointing it at a non-loopback URL is the only setting that causes AI payloads to leave the device: it needs the separate <strong>“Allow remote AI”</strong> opt-in, and a per-feature badge surfaces it before any call. “On this device” means exactly <code>localhost</code>, <code>127.0.0.0/8</code> or <code>::1</code> — a <code>.local</code> / <code>.lan</code> hostname or a link-local address names <em>some</em> machine on your network, not necessarily this one, so those count as remote.</li>
     </ul>
+    <p><strong>Draft Reply and your past sent mail.</strong> To make a drafted reply sound like you, the prompt includes, besides the email you are replying to, up to three short excerpts of your own past sent replies, preferring ones you sent to the same person. They come only from the copy of your mail already on this device (nothing is fetched from your provider), have quoted history and signatures removed, are capped at about 1,000 characters in total, and are labelled to the model as style examples only. They go wherever the Draft Reply prompt goes. Settings → AI → <strong>Reply in your voice</strong> (on by default) turns this off; off, nothing from your past sent mail is added.</p>
     <p>In every case other than a non-loopback External URL, AI traffic stays on the device — either as in-process function calls or as loopback HTTP to a local runtime on your own machine.</p>
 
     <h2 id="sharing">Data sharing</h2>
     <p>Ahom does not share your data with anyone, because Ahom does not have your data. The app communicates with seven categories of endpoint, all controlled or chosen by you:</p>
     <ol>
       <li><strong>Mail providers you connected</strong> — Gmail, Microsoft Graph, and the IMAP / SMTP servers you configured. Traffic on this path is what every mail client sends: authenticated API and mail-protocol sessions over TLS.</li>
-      <li><strong>A local AI endpoint (External engine only)</strong> — HTTP calls to whatever base URL you configured, loopback by default. The Embedded engine uses no HTTP at all. The default configuration sends nothing.</li>
+      <li><strong>A local AI endpoint (External engine only)</strong> — HTTP calls to whatever base URL you configured, loopback by default. The Embedded engine uses no HTTP at all. The default configuration sends nothing. If you point it at a non-loopback URL, the payload for the feature you use travels there; for Draft Reply that is the email being replied to plus, unless you turn off <strong>Reply in your voice</strong>, short excerpts of a few of your own past sent replies.</li>
       <li><strong>Model downloads</strong> — the local chat model, and the optional semantic-search embedding model, are fetched once from a public model host as ordinary anonymous HTTPS downloads, each pinned to a SHA-256 the app verifies. Neither request carries an account, an identifier, information about you, or anything about your mail.</li>
       <li><strong>A shared-drafts relay (optional)</strong> — if you use real-time draft collaboration, change data is end-to-end encrypted (AES-256-GCM) under a key the relay never sees; the relay only routes ciphertext. The app connects to a relay automatically only when it resolves to this machine (<code>localhost</code>, <code>127.0.0.0/8</code>, <code>::1</code>). Any other relay — including one named inside a workspace invite someone sent you — needs the <strong>“Allow remote relay”</strong> switch in Settings → Collaboration, which is off by default; until you turn it on, a shared draft pointed at a remote relay simply shows as offline. There is no Ahom-operated relay — you self-host or trust one you choose, and the default install has none.</li>
       <li><strong>Verified sender logos (BIMI), when enabled</strong> — for a sender whose message passed authentication, the app fetches that organization’s published logo from the organization’s own server, never through any third-party aggregator. See below.</li>
