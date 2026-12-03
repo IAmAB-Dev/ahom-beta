@@ -36,8 +36,8 @@
     <h1 class="legal-title">Privacy statement</h1>
     <p class="legal-lede">Ahom is a desktop mail client that runs entirely on your device. There is no Ahom server, no Ahom account, and no Ahom backend in the data path — so most of this document is about the things Ahom deliberately does <em>not</em> do.</p>
     <div class="legal-meta">
-      <span class="tag">Version <b>1.18</b></span>
-      <span class="tag">Effective <b>December 1, 2026</b></span>
+      <span class="tag">Version <b>1.19</b></span>
+      <span class="tag">Effective <b>December 2, 2026</b></span>
       <span class="tag">A product of <b>Plenith&nbsp;LLC</b></span>
     </div>
   </div>
@@ -71,9 +71,10 @@
     </div>
 
     <div class="callout">
-      <span class="callout__label">What changed since 1.10 (now 1.18)</span>
-      <p>Seven versions of additions and corrections since 1.10 — each one either added a disclosure, tightened a boundary, or fixed the wording; none made more data leave the device by default.</p>
+      <span class="callout__label">What changed since 1.10 (now 1.19)</span>
+      <p>Nine versions of additions and corrections since 1.10 — each one either added a disclosure, tightened a boundary, or fixed the wording; none made more data leave the device by default.</p>
       <ul>
+        <li><strong>1.19 — the OAuth scope lists now match what the app requests.</strong> A correction, not a behaviour change. This page said the app asks Google for <code>gmail.readonly</code> and <code>gmail.send</code>; it has in fact asked for <code>https://mail.google.com/</code> (full mail access, used to read, send and organize mail: archive, trash, labels) plus read-only Calendar and Contacts since the calendar and contacts views shipped. The Outlook list left out <code>Calendars.Read</code> and <code>Contacts.Read</code>, requested on the same consent screen for the same reason. Nothing the app does changed; the list below now says what Google’s and Microsoft’s consent screens already showed you.</li>
         <li><strong>1.18 — Draft Reply can write in your voice.</strong> When you ask the AI to draft a reply, the app also gives the model up to three short excerpts of your own past sent replies, preferably ones to the same person, so the draft sounds like you. They come only from the mail already stored on your device, with quoted history and signatures removed, about 1,000 characters in total, and are used as style examples only. With the default setup this stays on your device. If you point the External engine at a server that is not on your machine, that server now receives these excerpts along with the email being replied to. Turn it off in Settings → AI → <strong>Reply in your voice</strong>.</li>
         <li><strong>1.17 — the beta window is now 60 days.</strong> Each beta build stops working a fixed time after it was built, so everyone runs a current version; that window grows from 30 to 60 days starting with app version 0.2.19. The check is still purely local — your device’s clock against a date baked into the build, no network.</li>
         <li><strong>1.16 — a wording correction.</strong> The full statement’s description of the on-device chat model was brought up to date (it is larger than an earlier revision stated, as of app version 0.2.14). Nothing about how the app works, or what leaves your device, changed.</li>
@@ -130,8 +131,8 @@
     <h2 id="providers">Provider data flows &amp; OAuth scopes</h2>
     <p>When you connect an account, mail data flows directly between your device and the provider — never through Ahom.</p>
     <ul>
-      <li><strong>Gmail.</strong> OAuth 2.0 with PKCE on a loopback redirect. Scopes requested: <code>https://www.googleapis.com/auth/gmail.readonly</code> (list and read messages and threads) and <code>https://www.googleapis.com/auth/gmail.send</code> (send mail you compose in the app). Ahom requests no scope that would let it delete your mail or change your account settings. The refresh token is sealed in the OS keychain and used only to talk to Google from your device. Ahom does not transfer Google user data to any server, does not use it for advertising, and does not use it to train any model.</li>
-      <li><strong>Microsoft 365 / Outlook.</strong> OAuth 2.0 against the <code>common</code> tenant. Scopes requested up front: <code>Mail.Read</code>, <code>Mail.ReadWrite</code> (move messages between folders for triage), <code>Mail.Send</code>, <code>User.Read</code> (resolve the signed-in mailbox identity), and <code>offline_access</code> (issue a refresh token). All are presented on Microsoft’s consent screen when you first connect. The refresh token rotates on every refresh and is sealed in the OS keychain.</li>
+      <li><strong>Gmail.</strong> OAuth 2.0 with PKCE on a loopback redirect. Scopes requested: <code>https://mail.google.com/</code> (full mail access, used to list, read and send mail and to organize it: archive, trash, labels), <code>https://www.googleapis.com/auth/calendar.readonly</code> (read your calendars and events for the calendar view; the app never creates or changes events through this scope) and <code>https://www.googleapis.com/auth/contacts.readonly</code> (read your Google contacts for the contacts view). All three are on Google’s consent screen the first time you connect. The refresh token is sealed in the OS keychain and used only to talk to Google from your device. Ahom does not transfer Google user data to any server, does not use it for advertising, and does not use it to train any model.</li>
+      <li><strong>Microsoft 365 / Outlook.</strong> OAuth 2.0 against the <code>common</code> tenant. Scopes requested up front: <code>Mail.Read</code>, <code>Mail.ReadWrite</code> (move messages between folders for triage), <code>Mail.Send</code>, <code>Calendars.Read</code> (read your calendars and events for the calendar view), <code>Contacts.Read</code> (read your Outlook contacts for the contacts view), <code>User.Read</code> (resolve the signed-in mailbox identity), and <code>offline_access</code> (issue a refresh token). All seven are presented on Microsoft’s consent screen when you first connect. The refresh token rotates on every refresh and is sealed in the OS keychain.</li>
       <li><strong>iCloud, Fastmail, Yahoo, and generic IMAP / SMTP.</strong> Credentials you provide (typically an app-specific password for iCloud and Yahoo) are sealed in the OS keychain. The app talks IMAP and SMTP directly to the host you configured, over TLS via the system trust roots.</li>
     </ul>
     <p>Your use of each provider is governed by that provider’s own privacy policy. You control how much mail is fetched: sync can be bounded by count and by recency, and those bounds only ever <em>reduce</em> what the app requests from a provider.</p>
