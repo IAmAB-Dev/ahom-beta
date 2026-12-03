@@ -36,8 +36,8 @@
     <h1 class="legal-title">Privacy statement</h1>
     <p class="legal-lede">Ahom is a desktop mail client that runs entirely on your device. There is no Ahom server, no Ahom account, and no Ahom backend in the data path — so most of this document is about the things Ahom deliberately does <em>not</em> do.</p>
     <div class="legal-meta">
-      <span class="tag">Version <b>1.19</b></span>
-      <span class="tag">Effective <b>December 2, 2026</b></span>
+      <span class="tag">Version <b>1.20</b></span>
+      <span class="tag">Effective <b>December 3, 2026</b></span>
       <span class="tag">A product of <b>Plenith&nbsp;LLC</b></span>
     </div>
   </div>
@@ -71,9 +71,10 @@
     </div>
 
     <div class="callout">
-      <span class="callout__label">What changed since 1.10 (now 1.19)</span>
-      <p>Nine versions of additions and corrections since 1.10 — each one either added a disclosure, tightened a boundary, or fixed the wording; none made more data leave the device by default.</p>
+      <span class="callout__label">What changed since 1.10 (now 1.20)</span>
+      <p>Ten versions of additions and corrections since 1.10 — each one either added a disclosure, tightened a boundary, or fixed the wording; none made more data leave the device by default.</p>
       <ul>
+        <li><strong>1.20 — new-mail notifications show the sender and subject.</strong> The notification for new mail used to say only how many messages arrived and in which account. It now names the newest message it covers: the sender’s name (or address) and the subject, cleaned to one short line. Nothing leaves your device for this. What is new is where that text can appear: Windows can show notifications on the lock screen and keeps them in its notification history until you clear them, outside Ahom’s encrypted database. Turn it off in Settings → Accounts → Notifications → <strong>Show sender and subject</strong>.</li>
         <li><strong>1.19 — the OAuth scope lists now match what the app requests.</strong> A correction, not a behaviour change. This page said the app asks Google for <code>gmail.readonly</code> and <code>gmail.send</code>; it has in fact asked for <code>https://mail.google.com/</code> (full mail access, used to read, send and organize mail: archive, trash, labels) plus read-only Calendar and Contacts since the calendar and contacts views shipped. The Outlook list left out <code>Calendars.Read</code> and <code>Contacts.Read</code>, requested on the same consent screen for the same reason. Nothing the app does changed; the list below now says what Google’s and Microsoft’s consent screens already showed you.</li>
         <li><strong>1.18 — Draft Reply can write in your voice.</strong> When you ask the AI to draft a reply, the app also gives the model up to three short excerpts of your own past sent replies, preferably ones to the same person, so the draft sounds like you. They come only from the mail already stored on your device, with quoted history and signatures removed, about 1,000 characters in total, and are used as style examples only. With the default setup this stays on your device. If you point the External engine at a server that is not on your machine, that server now receives these excerpts along with the email being replied to. Turn it off in Settings → AI → <strong>Reply in your voice</strong>.</li>
         <li><strong>1.17 — the beta window is now 60 days.</strong> Each beta build stops working a fixed time after it was built, so everyone runs a current version; that window grows from 30 to 60 days starting with app version 0.2.19. The check is still purely local — your device’s clock against a date baked into the build, no network.</li>
@@ -100,6 +101,7 @@
       <li><strong>A device id for licence machine-binding, only if you ever activate a paid licence.</strong> 32 random bytes, generated once and sealed in the same OS keychain — not derived from any hardware, account, or network identifier. Its only use is a local check that a cached licence belongs to this device, so a copied licence file doesn’t read as licensed on a second machine; it is never transmitted anywhere, Lemon Squeezy included (see <a href="#sharing">Data sharing</a>, item 7). With no licence ever activated, it is never created.</li>
       <li><strong>PGP private keys</strong> are double-protected: passphrase-wrapped using OpenPGP S2K (you set the passphrase at key generation), then stored inside the encrypted database. Compromising one layer alone does not yield the key.</li>
       <li><strong>UI preferences</strong> (theme, density, sidebar width, dismissed coachmarks) live in browser-side local storage and contain no mail content. One list — “don’t suggest blocking this sender again” — stores SHA-256 hashes of addresses rather than the addresses themselves.</li>
+      <li><strong>Notifications.</strong> When new mail arrives while Ahom is not in front, the app asks Windows to show a notification. With <strong>Show sender and subject</strong> on (the default), it carries the sender’s name and the subject of the newest message, cleaned to one short line; off, only the count and the account. Once shown, that text is held by Windows, not by Ahom: it may appear on the lock screen and stays in the notification history until you dismiss it, according to your Windows notification settings (Settings → System → Notifications lets you hide content on the lock screen or turn Ahom’s notifications off). Ahom does not encrypt it, and uninstalling Ahom may not clear it from that history. Nothing is sent over the network for a notification.</li>
       <li><strong>Local-AI model files</strong> live in a <code>models/</code> subdirectory of the application-data directory — next to the mail database, not in the install directory. They are downloaded once, verified against a pinned SHA-256, and contain no prompts, responses, or mail content.</li>
     </ul>
     <p>Uninstalling the app and deleting the application-data directory removes every byte of mail content the app has ever stored, and the model files with it — one step, nothing left behind.</p>
