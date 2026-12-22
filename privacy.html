@@ -36,7 +36,7 @@
     <h1 class="legal-title">Privacy statement</h1>
     <p class="legal-lede">Ahom is a desktop mail client that runs entirely on your device. There is no Ahom server, no Ahom account, and no Ahom backend in the data path — so most of this document is about the things Ahom deliberately does <em>not</em> do.</p>
     <div class="legal-meta">
-      <span class="tag">Version <b>1.65</b></span>
+      <span class="tag">Version <b>1.71</b></span>
       <span class="tag">Effective <b>December 21, 2026</b></span>
       <span class="tag">A product of <b>Plenith&nbsp;LLC</b></span>
     </div>
@@ -68,6 +68,20 @@
     <div class="callout callout--good">
       <span class="callout__label">The short version</span>
       <p>Ahom collects nothing about you. Your mail is stored, encrypted, on your own machine. AI features run on your device. Nothing is sent to Ahom, because there is no Ahom server to send it to. If a section below sounds short, it is short on purpose — the substance is “Ahom does not do that thing.”</p>
+    </div>
+
+    <div class="callout">
+      <span class="callout__label">What changed in 0.3.1 (1.66 to 1.71)</span>
+      <p>Ahom 0.3.1 brings back features of the older app. There is still no Ahom server, and nothing about you is sent to us.</p>
+      <ul>
+        <li><strong>Empty Trash and Empty Junk.</strong> Only when you choose it and confirm. Ahom asks your mail provider to delete those messages permanently, then removes its own copy. For an IMAP account this empties the whole folder on the server, and the question says so.</li>
+        <li><strong>Restore to inbox</strong> now also asks your provider to move the message back, so your other devices agree. Sender rules and blocks you set can reach your provider too.</li>
+        <li><strong>Event invitations.</strong> &ldquo;Send invitation&rdquo; prepares an email with the event attached and saves it as a draft; nothing is sent until you press Send. Each invited event gets an id, made on your device, so a second invitation updates your guests&rsquo; event instead of adding another.</li>
+        <li><strong>Birthdays</strong> stored on your contacts show in the Calendar. They stay on your device.</li>
+        <li><strong>Summaries while you&rsquo;re away.</strong> When new mail arrives and you aren&rsquo;t using Ahom, the on-device model prepares summaries of recent Priority and Personal mail. It reads only mail already on your device, never uses an External engine, and can be turned off in Settings &rarr; AI.</li>
+        <li><strong>Deep scan runs by itself</strong> on a message that already looks dangerous, on your device only. It can add a warning, never remove one.</li>
+        <li><strong>Printing.</strong> Printing or saving a message as PDF goes through Windows&rsquo; own print window, on your device. Images that were blocked stay blocked.</li>
+      </ul>
     </div>
 
     <div class="callout">

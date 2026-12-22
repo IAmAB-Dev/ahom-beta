@@ -14,16 +14,16 @@ Made by **Plenith LLC**. This repository hosts the **public beta** for Windows.
 
 ## ⬇️ Download
 
-**[Download Ahom 0.3.0 for Windows](https://github.com/IAmAB-Dev/ahom-beta/releases/download/v0.3.0/Ahom_0.3.0_x64-native-setup.exe)** (about 67 MB, free)
+**[Download Ahom 0.3.1 for Windows](https://github.com/IAmAB-Dev/ahom-beta/releases/download/v0.3.1/Ahom_0.3.1_x64-native-setup.exe)** (about 67 MB, free)
 
-Version 0.3.0 is a new, native Windows app. The older beta (0.2.18) has expired, so please install this one.
+Version 0.3.1 is the native Windows app. On 0.3.0 or the older beta? Install this one over it.
 
 **Windows 10 / 11, 64-bit.**
 
 ### Installing
 1. **If you have an earlier Ahom, quit it first** (right-click its icon near the
    clock → **Quit**). There is no need to uninstall it.
-2. Run the downloaded `Ahom_0.3.0_x64-native-setup.exe`.
+2. Run the downloaded `Ahom_0.3.1_x64-native-setup.exe`.
 3. **The "unrecognized app" screen is expected — the app is signed.** Because
    Ahom is newly released, Windows SmartScreen may show a blue **"Windows
    protected your PC"** screen the first time you run it. This is about
